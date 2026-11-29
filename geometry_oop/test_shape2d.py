@@ -1,5 +1,7 @@
 from shape2d import Shape2D
 from pytest import raises
+from circle import Circle
+from rectangle import Rectangle
 
 def test_valid_init():
     s = Shape2D(-2,4.5)
@@ -54,6 +56,30 @@ def test_invalid_translate():
          s.translate(4, "2")
     assert s.x == 5
     assert s.y == 3
+
+def test_different_areas():
+    c = Circle(radius=1)
+    r = Rectangle(2, 2)
+    assert (r > c) is True
+    assert (c <= r) is True
+    assert (c > r) is False
+    assert (r <= c) is False
+
+def test_same_areas():
+    r1 = Rectangle(3, 4)
+    r2 = Rectangle(2, 6)
+    assert (r1 < r2) is False
+    assert (r1 <= r2) is True
+    assert (r1 > r2) is False
+    assert (r1 >= r2) is True
+
+def test_invalid_comparison():
+    c1 = Circle(radius=1)
+    with raises(TypeError):
+        c1 > "Not a Shape2D"
+
+
+
     
 
     
