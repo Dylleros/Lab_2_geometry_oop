@@ -35,7 +35,7 @@ def test_invalid_setter():
         c.radius = 0
     assert c.radius == 2
 
-def is_unit_circle():
+def test_is_unit_circle():
     c = Circle(1)
     assert c.is_unit_circle() is True
     
