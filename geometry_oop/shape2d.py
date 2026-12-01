@@ -1,4 +1,5 @@
 class Shape2D:
+    """Stores a two dimensional center and provides movement and area comparisons for subclasses"""
     
     def __init__(self, x: float | int = 0, y: float | int = 0) -> None:
         self.x = x
@@ -33,7 +34,7 @@ class Shape2D:
 
 
     def translate(self, move_x: int | float, move_y: int | float) -> None:
-        
+        # Validates both movements first so an invalid validation cannot leave only one updated.
         self._validate_xy(move_x)
         self._validate_xy(move_y)
 
@@ -59,8 +60,3 @@ class Shape2D:
         if not isinstance(other, Shape2D):
             raise TypeError(f"Both shapes must be 2D in order to compare area")
         return other.area
-     
-
-            
-
-

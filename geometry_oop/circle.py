@@ -2,6 +2,8 @@ from shape2d import Shape2D
 import numpy as np
 
 class Circle(Shape2D):
+    """Represents a circle with positive radius and a center at (x, y)."""
+    
     def __init__(self, radius: float | int, x: float| int = 0, y: float | int = 0) -> None:
         super().__init__(x,y)
         self.radius = radius

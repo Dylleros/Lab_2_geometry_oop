@@ -1,6 +1,8 @@
 from shape2d import Shape2D
 
 class Rectangle(Shape2D):
+    """Represents a rectangle with positive width and height and a center at (x, y)."""
+    
     def __init__(self, width: float | int, height: float | int, x: float | int = 0, y: float | int = 0) -> None:
         super().__init__(x,y)
         self.width = width
@@ -51,6 +53,7 @@ class Rectangle(Shape2D):
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Rectangle):
             return False
+        # For this design swapping width and height retains area but changes equality.
         return self.width == other.width and self.height == other.height
 
     def __str__(self) -> str:
